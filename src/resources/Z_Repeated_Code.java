@@ -38,6 +38,10 @@ private static String readValidName(){
 	}
 }
 
+private static double readNonNegativeDouble(){
+
+}
+
 // UPGRADES PEOPLE, UPGRADES
 
 private static int readIntInRange(int minInput, int maxInput) {
@@ -85,6 +89,19 @@ private static int readNonNegativeInt() {
 				return input;
 			}
 		} else sc.next();
+	}
+}
+
+private static double readNonNegativeDouble() {
+	double input;
+	while (true) {
+		if (sc.hasNextDouble()) {
+			input = sc.nextDouble();
+			sc.nextLine();
+			if (input >= 0) {
+				return input;
+			}
+		} else { sc.next(); }
 	}
 }
 
