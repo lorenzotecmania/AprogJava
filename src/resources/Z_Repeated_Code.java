@@ -28,6 +28,16 @@ private static int readNonNegativeInt() {
 	while (input < 0);
 	return input;
 }
+
+private static String readValidName(){
+	String input;
+	while (true){
+		input = sc.nextLine().trim();
+		if (!input.isEmpty() && !input.matches(".*\\d.*")
+			return input;
+	}
+}
+
 // UPGRADES PEOPLE, UPGRADES
 
 private static int readIntInRange(int minInput, int maxInput) {
