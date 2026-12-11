@@ -36,26 +36,46 @@ public class W9ExM {
 		return inputs;
 	}
 
-	private static int findNumOfUniqueDigits(int[] inputs){
+	private static int[] findNumOfUniqueDigits(int[] inputs) {
 		int numOfInputs = inputs.length;
-		int[] uniqueDigits = new int[numOfInputs];
-		int digit, uniqueDigitCounter;
+		int[] uniqueDigitCounts = new int[numOfInputs];
 
-		for (int i = 0; i < numOfInputs; i++){
-			uniqueDigitCounter = 0;
-			if (inputs[i] != 0) {
+		for (int i = 0; i < numOfInputs; i++) {
+			int[] uniqueDigits = new int[10];
+			int count = 0;
+			int num = inputs[i];
 
-				for (int k = inputs[i]; k > 0; k /= 10) {
-					digit = k % 10;
+			do {
+				int digit = num % 10;
+				boolean isUnique = true;
 
+				for (int k = 0; k < count && isUnique; k++) {
+					if (uniqueDigits[k] == digit) {
+						isUnique = false;
+					}
 				}
-			}else{ uniqueDigitCounter = 1; }
+				if (isUnique) {
+					uniqueDigits[count] = digit;
+					count++;
+				}
+				num /= 10;
+			} while (num > 0);
+
+			uniqueDigitCounts[i] = count;
 		}
-		return uniqueDigitCounter;
+
+		return uniqueDigitCounts;
+	}
+	private static void printOutput(int[] inputs, int[] numOfUniqueDigits){
+		for (int i = 0; i < inputs.length; i++){
+			System.out.println(inputs[i]+":"+numOfUniqueDigits[i]);
+		}
 	}
 
 	public static void main(String[] args){
 
 		int[] inputs = readInputs();
+		int[] numOfUniqueDigits = findNumOfUniqueDigits(inputs);
+		printOutput(inputs,numOfUniqueDigits);
 	}
 }
