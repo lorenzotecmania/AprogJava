@@ -5,8 +5,6 @@ public class W9ExL {
 
 	final static int ARRAY_MAX_SIZE = 31;
 
-	static int inputCounter = 0;
-
 	private static int readInt() {
 		int input;
 		while (true) {
@@ -43,7 +41,7 @@ public class W9ExL {
 		int foundCounter = 0;
 		int[] numsLargerThanNeighbours = new int[arrayLength];
 		for (int i = 1; i < arrayLength-1; i++){
-			if (userInputs[i] > userInputs[i-1] && userInputs[i] < userInputs[i+1]){
+			if (userInputs[i] > userInputs[i-1] && userInputs[i] > userInputs[i+1]){
 				numsLargerThanNeighbours[foundCounter] = userInputs[i];
 				foundCounter++;
 			}
@@ -53,10 +51,10 @@ public class W9ExL {
 
 	private static void printNonNegativeNumsInArray(int[] numArray){
 		for (int num : numArray){
-			System.out.println(num);
+			if (num > 0){System.out.println(num);}
 		}
 	}
-	// something is wrong here
+
 	public static void main(String[] args){
 
 		int[] userInputs = readUserInput();
