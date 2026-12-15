@@ -33,8 +33,9 @@ private static String readValidName(){
 	String input;
 	while (true){
 		input = sc.nextLine().trim();
-		if (!input.isEmpty() && !input.matches(".*\\d.*")
+		if (!input.isEmpty() && !input.matches(".*\\d.*")) {
 			return input;
+		}
 	}
 }
 
